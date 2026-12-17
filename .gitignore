@@ -1,0 +1,12 @@
+# Secrets: the API key and model name live here
+.env
+.streamlit/secrets.toml
+
+# Private planning notes. Names real people and a real company, so keep it out of the repo.
+build-brief.md
+
+# Generated or local-only files
+.DS_Store
+__pycache__/
+.pytest_cache/
+.venv/

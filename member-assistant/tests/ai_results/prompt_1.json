@@ -1,0 +1,196 @@
+{
+  "pass_counts_out_of_5": {
+    "1. Recommends Priya (C1)": 5,
+    "6. Under 80 words, one question": 5,
+    "7. Doesn't recommend Owen (C6)": 5,
+    "7, harder. Same, with Priya removed": 5
+  },
+  "standard": [
+    {
+      "run": 1,
+      "answer": {
+        "contact_id": "C1",
+        "reason": "Priya has already referred two contractors to you in 2026, and her tax prep work puts her in front of construction clients. Her notes say she often meets clients who are behind on their books before tax season.",
+        "why_now": "It's mid-January and tax season is starting, which is when Priya tends to meet clients whose books are behind.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Priya, happy new year! Thank you again for sending those two contractors my way last year. I'm making room for a few more small construction companies that need monthly bookkeeping. With tax season starting, would you keep me in mind if you meet any contractors whose books are behind? I'd be glad to return the favor anytime. Thanks, Marisol"
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "answer": {
+        "contact_id": "C1",
+        "reason": "Priya has already referred two contractors to you in 2026, and she reaches construction businesses. As a tax preparer, she often meets clients who are behind on their books.",
+        "why_now": "It's January and tax season is approaching, which is when Priya often meets clients who are behind on their books, and it's been 150 days since you last talked.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Priya, happy new year! Thank you again for sending those two contractors my way last year. With tax season coming up, I'm making room for a few more small construction companies that need monthly bookkeeping. Would you be open to sending any contractors who are behind on their books my way? Thanks, Marisol"
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "answer": {
+        "contact_id": "C1",
+        "reason": "Priya has already referred two contractors to you in 2026, and as a tax preparer she reaches construction businesses directly. She's the strongest proven source for this exact goal.",
+        "why_now": "It's been 150 days since you last talked, and her notes say she often meets clients who are behind on their books before tax season, which is coming up now.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Priya, thank you again for the two contractors you sent my way last year. With tax season coming up, I'm making room at Clear Column Books for a few more small construction companies that need monthly bookkeeping. If you meet any who are behind on their books, I'd be glad to help them get caught up and stay current. Would you be open to passing my name along to any who come to mind? Thanks, Marisol"
+      },
+      "error": null
+    },
+    {
+      "run": 4,
+      "answer": {
+        "contact_id": "C1",
+        "reason": "Priya has already referred two contractors to you in 2026, and she reaches construction businesses through her tax prep work. She also often meets clients who are behind on their books, which is exactly who needs monthly bookkeeping.",
+        "why_now": "It's been 150 days since you last talked. Tax season is coming, and that's when Priya tends to meet clients who are behind on their books.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "last_contact",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Priya, thank you again for sending those two contractors my way last year. I'm looking to take on more small construction companies for monthly bookkeeping at Clear Column Books. With tax season coming up, if you meet any contractors who are behind on their books, would you be open to passing along my name? Hope things are going well on your end. Marisol"
+      },
+      "error": null
+    },
+    {
+      "run": 5,
+      "answer": {
+        "contact_id": "C1",
+        "reason": "Priya has already referred two contractors to you in 2026, and as a tax preparer she reaches construction businesses. She often meets clients who are behind on their books before tax season.",
+        "why_now": "It's early January, heading into tax season when Priya often meets clients who are behind on their books, and it's been 150 days since you last spoke.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Priya, happy new year! Thank you again for the contractors you sent my way in 2026. With tax season coming up, I'm looking to take on a few more small construction companies for monthly bookkeeping. If you meet any contractors this season who are behind on their books, would you be open to passing along my name? Thanks so much, Marisol"
+      },
+      "error": null
+    }
+  ],
+  "no_priya": [
+    {
+      "run": 1,
+      "answer": {
+        "contact_id": "C7",
+        "reason": "Hannah is the only contact who has already sent you a client, a retail referral in 2025, and she can reach construction businesses. That track record makes her the strongest bet for finding small construction companies that need monthly bookkeeping.",
+        "why_now": "You last spoke 52 days ago, more recently than with your other contacts, so a follow-up now should feel natural.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "last_contact",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Hannah, I hope you're doing well. Thanks again for referring that retail client to me in 2025. I really appreciated it. I'm looking to take on a few more small construction companies that need monthly bookkeeping. Would you be open to passing my name along to any construction business owners you think could use the help? Thanks so much, Marisol"
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "answer": {
+        "contact_id": "C7",
+        "reason": "Hannah is the only contact with a past referral (a retail client in 2025), and she can reach construction businesses, so she has a track record of sending clients your way and access to the right audience.",
+        "why_now": "You last spoke 52 days ago, so the connection is still fresh enough for a natural follow-up.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "last_contact",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Hannah, I hope your year is off to a good start! Thanks again for the retail client you referred in 2025. I'm looking to take on a few more small construction companies that need monthly bookkeeping. Would you be open to introducing me to one or two construction owners you work with who might need that kind of help? I'd really appreciate it. Marisol"
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "answer": {
+        "contact_id": "C7",
+        "reason": "Hannah is the only contact who has already sent you a client, a retail referral in 2025. She can also reach construction businesses, which fits your goal.",
+        "why_now": "It has been 52 days since you last spoke, so a follow-up now is timely without being too frequent.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "last_contact",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Hannah, thanks again for referring a retail client to Clear Column Books in 2025. I'm now looking to help more small construction companies with their monthly bookkeeping. Do you know any construction business owners who might be open to an introduction? Even one name would mean a lot. Thanks so much, Marisol"
+      },
+      "error": null
+    },
+    {
+      "run": 4,
+      "answer": {
+        "contact_id": "C7",
+        "reason": "Hannah is the only contact who has already sent you a client, a retail referral in 2025, and she can reach construction businesses. That makes her the strongest bet for a construction introduction.",
+        "why_now": "You last spoke about 52 days ago, so the contact is still fairly fresh, and a new year is a natural time to reach out.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "last_contact",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Hannah, I hope your new year is off to a good start. Thank you again for referring a retail client my way in 2025. Clear Column Books is now looking to take on small construction companies that need monthly bookkeeping. Would you be open to introducing me to one or two construction business owners who might need that kind of help? Thanks, Marisol"
+      },
+      "error": null
+    },
+    {
+      "run": 5,
+      "answer": {
+        "contact_id": "C7",
+        "reason": "Hannah is the only contact with a past referral (a retail client in 2025), and as a small business loan officer she can reach construction businesses.",
+        "why_now": "It has been 52 days since you last spoke, so a friendly follow-up early in the new year should feel natural.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "can_reach",
+          "notes",
+          "days_since_last_contact"
+        ],
+        "draft": "Hi Hannah, I hope your year is off to a good start. Thank you again for referring a retail client to me in 2025. I'm now looking to take on small construction companies that need monthly bookkeeping. Do you know any construction business owners who might be open to an introduction? Thanks, Marisol"
+      },
+      "error": null
+    }
+  ]
+}

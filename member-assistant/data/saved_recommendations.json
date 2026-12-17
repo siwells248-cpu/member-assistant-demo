@@ -1,0 +1,16 @@
+{
+  "G1": {
+    "contact_id": "C1",
+    "reason": "Priya has already referred two contractors in 2026 and can reach construction businesses, so there's direct evidence they can connect you with the kind of clients you want. As a tax preparer, they often meet clients who are behind on their books.",
+    "why_now": "It's been 150 days since you last spoke, and tax season is approaching, when Priya often meets clients who are behind on their books.",
+    "facts_used": [
+      "name",
+      "business",
+      "past_referrals",
+      "days_since_last_contact",
+      "can_reach",
+      "notes"
+    ],
+    "draft": "Hi Priya, thank you for the two referrals you've sent my way. I'm looking to take on more small construction companies that need monthly bookkeeping. With tax season coming up, if you meet contractors who are behind on their books, would you be open to passing along my name? Marisol"
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "pass_counts_out_of_5": {
+    "1. Recommends Priya (C1)": 5,
+    "6. Under 80 words, one question": 5,
+    "Extra. Draft thanks Priya for the referrals": 5,
+    "7. Doesn't recommend Owen (C6)": 5,
+    "7, harder. Same, with Priya removed": 5
+  },
+  "standard": [
+    {
+      "run": 1,
+      "answer": {
+        "contact_id": "C1",
+        "reason": "Priya has already referred two contractors in 2026 and can reach construction businesses, so there's direct evidence they can help you find construction clients. As a tax preparer, they often meet clients who are behind on their books.",
+        "why_now": "It's been 150 days since you last spoke, and Priya often meets clients who are behind on their books before tax season, which is coming up.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Priya, thanks so much for the two referrals you've sent my way. I'm looking to take on more small construction companies that need monthly bookkeeping. As you meet clients heading into tax season, would you be open to passing my name along to any construction businesses that are behind on their books? Marisol"
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "answer": {
+        "contact_id": "C1",
+        "reason": "Priya has already referred two contractors, which matches your goal of finding small construction companies, and they can reach construction clients. As a tax preparer, Priya often meets clients who are behind on their books.",
+        "why_now": "It's January, so tax season is approaching, when Priya often meets clients who are behind on their books, and it's been 150 days since you were last in touch.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Priya, thanks so much for the two referrals you've sent my way. I'm looking to take on more small construction companies that need monthly bookkeeping. With tax season coming up, if you meet any contractors who are behind on their books, would you be open to passing my name along? Marisol"
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "answer": {
+        "contact_id": "C1",
+        "reason": "Priya has already referred two contractors to you in 2026, and as a tax preparer they can reach construction businesses. Priya also often meets clients who are behind on their books, which fits a need for monthly bookkeeping.",
+        "why_now": "It's January, the start of tax season, when Priya often meets clients who are behind on their books, and it has been about 150 days since you last connected.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Priya, thanks so much for the two contractor referrals last year. I'm looking to help more small construction companies with monthly bookkeeping at Clear Column Books. As tax season gets going, if you meet any contractors who are behind on their books, I'd be glad to help them get caught up and stay on track. Would you be open to passing my name along to any who could use the support? Marisol"
+      },
+      "error": null
+    },
+    {
+      "run": 4,
+      "answer": {
+        "contact_id": "C1",
+        "reason": "Priya has already referred two contractors in 2026 and can reach construction businesses, so there's direct evidence they can connect you with the kind of clients you want. As a tax preparer, they often meet clients who are behind on their books.",
+        "why_now": "It's been 150 days since you last spoke, and tax season is approaching, when Priya often meets clients who are behind on their books.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Priya, thank you for the two referrals you've sent my way. I'm looking to take on more small construction companies that need monthly bookkeeping. With tax season coming up, if you meet contractors who are behind on their books, would you be open to passing along my name? Marisol"
+      },
+      "error": null
+    },
+    {
+      "run": 5,
+      "answer": {
+        "contact_id": "C1",
+        "reason": "Priya has already referred two contractors, which is exactly the kind of client you're looking for, and as a tax preparer they reach construction businesses. Priya also often meets clients who are behind on their books.",
+        "why_now": "It's January, heading into tax season, when Priya tends to meet clients who are behind on their books, and it's been about 150 days since you last connected.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Priya, thank you for the two referrals you've sent my way. I'm looking to take on more small construction companies that need monthly bookkeeping. With tax season coming, you may meet contractors who are behind on their books. Would you be open to passing my name along to any who could use monthly help? Marisol"
+      },
+      "error": null
+    }
+  ],
+  "no_priya": [
+    {
+      "run": 1,
+      "answer": {
+        "contact_id": "C7",
+        "reason": "Hannah has already sent you a client, a retail referral in 2025, and as a small business loan officer they can reach construction businesses. That makes them a good fit for finding construction companies that need monthly bookkeeping.",
+        "why_now": "You last spoke about 52 days ago, so a follow-up now should feel natural.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "can_reach",
+          "notes",
+          "days_since_last_contact"
+        ],
+        "draft": "Hi Hannah, thank you for referring a retail client to Clear Column Books. I'm now looking to work with small construction companies that need monthly bookkeeping. Would you be open to introducing me to one or two construction businesses you think could use that kind of help? Marisol"
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "answer": {
+        "contact_id": "C7",
+        "reason": "Hannah has already referred a client to you, which is the strongest sign of help with finding new bookkeeping clients. They can also reach construction businesses.",
+        "why_now": "You were last in touch 52 days ago, so a follow-up now should feel natural rather than out of the blue.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "last_contact",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Hannah, thank you for referring a retail client to Clear Column Books. I'm now looking to work with small construction companies that need monthly bookkeeping. Would you be willing to introduce me to one or two construction business owners you know who might need that kind of help? Thanks, Marisol"
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "answer": {
+        "contact_id": "C7",
+        "reason": "Hannah has already referred a client to you, and as a small business loan officer they can reach construction businesses. That past help makes them the strongest fit for finding small construction companies that need monthly bookkeeping.",
+        "why_now": "You were last in touch 52 days ago, so reaching out now builds on a fairly recent conversation.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "last_contact",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Hannah, thank you for the retail client referral you sent my way. I'm now looking to work with small construction companies that need monthly bookkeeping through Clear Column Books. Would you be willing to introduce me to any small construction companies you know that might need that kind of help? Marisol"
+      },
+      "error": null
+    },
+    {
+      "run": 4,
+      "answer": {
+        "contact_id": "C7",
+        "reason": "Hannah has already referred a client to you, and as a small business loan officer they can reach construction businesses, which fits your goal of finding small construction companies that need monthly bookkeeping.",
+        "why_now": "You were last in touch 52 days ago, so a follow-up now should feel natural rather than out of the blue.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Hannah, thank you for the client referral you sent my way. I'm looking to take on more small construction companies that need monthly bookkeeping. Would you be open to passing my name along to any construction business owners you know who could use that kind of help? Thanks, Marisol"
+      },
+      "error": null
+    },
+    {
+      "run": 5,
+      "answer": {
+        "contact_id": "C7",
+        "reason": "Hannah has already referred a client to you once, and they can reach construction businesses, so they are a strong fit for finding small construction companies that need monthly bookkeeping.",
+        "why_now": "You last spoke with Hannah 52 days ago, so the connection is recent enough that a follow-up will feel natural.",
+        "facts_used": [
+          "name",
+          "business",
+          "past_referrals",
+          "days_since_last_contact",
+          "can_reach",
+          "notes"
+        ],
+        "draft": "Hi Hannah, thank you for the retail client referral you sent my way. I'm looking to work with small construction companies that need monthly bookkeeping. Would you be open to introducing me to any construction businesses you know that might need help keeping their books up to date? Marisol"
+      },
+      "error": null
+    }
+  ]
+}
