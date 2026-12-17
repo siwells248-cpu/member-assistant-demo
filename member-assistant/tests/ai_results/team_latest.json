@@ -7,40 +7,40 @@
   "runs": [
     {
       "answer": {
-        "why_most_used_misleads": "\"Send a new-year greeting to 10 contacts\" looks best because it was used the most, by 38% of members shown, and led to the most upgrades within 14 days, at 96. But only 25% of its upgraders were still paying at 90 days, compared with 75% for \"Reconnect with someone who has referred you before\".",
-        "why_not_proven": "Members were not randomly assigned to suggestions, so different kinds of members may have seen each one. That means these results can't show that \"Reconnect with someone who has referred you before\" is actually better or that it caused members to keep paying.",
-        "test_in_plain_english": "The test would randomly split new free bookkeeping members in half, showing one half \"Reconnect with someone who has referred you before\" first and the other half \"Send a new-year greeting to 10 contacts\" first. It needs 2,900 members per group. The main thing it measures is how many are still paying at 90 days, per member shown."
+        "why_most_used_misleads": "\"Send a new-year greeting to 10 contacts\" looks best because it was used most, by 38% of members shown, and it had the most upgrades within 14 days, at 96. But only 25% of its upgraders were still paying at 90 days, compared with 75% for \"Reconnect with someone who has referred you before\".",
+        "why_not_proven": "Members were not randomly assigned to suggestions, so different kinds of members may have seen each one. That means we can't tell whether \"Reconnect with someone who has referred you before\" actually keeps more members paying or just reached members who were already more likely to stay.",
+        "test_in_plain_english": "The test would randomly split new free bookkeeping members in half, showing one group \"Reconnect with someone who has referred you before\" first and the other \"Send a new-year greeting to 10 contacts\" first. It needs 2,900 members per group. The main thing it measures is how many members are still paying at 90 days, per member shown."
       },
       "error": null
     },
     {
       "answer": {
-        "why_most_used_misleads": "\"Send a new-year greeting to 10 contacts\" looks best because it was used most, at 38%, and led to the most upgrades within 14 days, at 96. But only 25% of its upgraders were still paying at 90 days, compared with 75% for \"Reconnect with someone who has referred you before\".",
-        "why_not_proven": "Members were not randomly assigned to suggestions, so different kinds of members may have seen each one. That means these results show a pattern, not proof that \"Reconnect with someone who has referred you before\" is better or caused members to stay.",
-        "test_in_plain_english": "The test would randomly split new free bookkeeping members in half, showing one group \"Reconnect with someone who has referred you before\" first and the other \"Send a new-year greeting to 10 contacts\" first. It needs 2,900 members per group. The main thing it measures is how many are still paying at 90 days, per member shown."
+        "why_most_used_misleads": "\"Send a new-year greeting to 10 contacts\" looks best because it was used the most, at 38%, and led to the most upgrades within 14 days, at 96. But only 25% of its upgraders were still paying at 90 days, compared with 75% for \"Reconnect with someone who has referred you before\".",
+        "why_not_proven": "Members were not randomly assigned to suggestions, so different kinds of members may have seen each one. That means these results show what happened, not that \"Reconnect with someone who has referred you before\" caused more members to stay.",
+        "test_in_plain_english": "The test would randomly split new free bookkeeping members in half, with one half seeing \"Reconnect with someone who has referred you before\" first and the other seeing \"Send a new-year greeting to 10 contacts\" first. It needs 2,900 members per group. The main thing it measures is how many are still paying at 90 days, per member shown."
       },
       "error": null
     },
     {
       "answer": {
-        "why_most_used_misleads": "\"Send a new-year greeting to 10 contacts\" looks best because it was used the most (38%) and led to the most upgrades within 14 days (96). But only 25% of its upgraders were still paying at 90 days, compared with 75% for \"Reconnect with someone who has referred you before\".",
+        "why_most_used_misleads": "\"Send a new-year greeting to 10 contacts\" looks best because it was used the most, at 38%, and led to the most upgrades within 14 days, at 96. But only 25% of its upgraders were still paying at 90 days, compared with 75% for \"Reconnect with someone who has referred you before\".",
+        "why_not_proven": "Members were not randomly assigned to suggestions, so different kinds of members may have seen each one. That means these results show a pattern but can't prove that \"Reconnect with someone who has referred you before\" is better or that it caused members to stay.",
+        "test_in_plain_english": "The test would randomly split new free bookkeeping members in half, with one half shown \"Reconnect with someone who has referred you before\" first and the other shown \"Send a new-year greeting to 10 contacts\" first. It needs 2,900 members per group. The main thing it measures is how many are still paying at 90 days, per member shown."
+      },
+      "error": null
+    },
+    {
+      "answer": {
+        "why_most_used_misleads": "\"Send a new-year greeting to 10 contacts\" looks best because it was used the most, at 38%, and led to the most upgrades within 14 days, at 96. But only 25% of its upgraders were still paying at 90 days, compared with 75% for \"Reconnect with someone who has referred you before\".",
+        "why_not_proven": "Members were not randomly assigned to suggestions, so different kinds of members may have seen each one. That means these results can't show that \"Reconnect with someone who has referred you before\" caused more members to keep paying.",
+        "test_in_plain_english": "The test would randomly split new free bookkeeping members in half, with one group shown \"Reconnect with someone who has referred you before\" first and the other shown \"Send a new-year greeting to 10 contacts\" first. It needs 2,900 members per group. The main thing it measures is how many members are still paying at 90 days, per member shown."
+      },
+      "error": null
+    },
+    {
+      "answer": {
+        "why_most_used_misleads": "\"Send a new-year greeting to 10 contacts\" looks best because it was used most, by 38% of members shown, and led to the most upgrades within 14 days, at 96. But only 25% of its upgraders were still paying at 90 days, compared with 75% for \"Reconnect with someone who has referred you before\".",
         "why_not_proven": "Members were not randomly assigned to suggestions, so different kinds of members may have seen each one. That means these results show a pattern, not proof that \"Reconnect with someone who has referred you before\" is better or that it kept members paying.",
-        "test_in_plain_english": "The test would randomly split new free bookkeeping members in half, with one group shown \"Reconnect with someone who has referred you before\" first and the other shown \"Send a new-year greeting to 10 contacts\" first. It needs 2,900 members per group. The main thing it measures is how many are still paying at 90 days, per member shown."
-      },
-      "error": null
-    },
-    {
-      "answer": {
-        "why_most_used_misleads": "\"Send a new-year greeting to 10 contacts\" looks best because it was used the most, at 38%, and had the most upgrades within 14 days, at 96. But only 25% of its upgraders were still paying at 90 days, compared with 75% for \"Reconnect with someone who has referred you before\".",
-        "why_not_proven": "Members were not randomly assigned to suggestions, so different kinds of members may have seen each one. That means these results show a pattern, not proof that \"Reconnect with someone who has referred you before\" works better or caused members to keep paying.",
-        "test_in_plain_english": "The test would randomly split new free bookkeeping members in half, with one group shown \"Reconnect with someone who has referred you before\" first and the other shown \"Send a new-year greeting to 10 contacts\" first. It needs 2,900 members per group. The main thing it measures is how many are still paying at 90 days, per member shown."
-      },
-      "error": null
-    },
-    {
-      "answer": {
-        "why_most_used_misleads": "\"Send a new-year greeting to 10 contacts\" looks best because it was used most, by 38% of members shown it, and led to the most upgrades within 14 days, at 96. But only 25% of its upgraders were still paying at 90 days, compared with 75% for \"Reconnect with someone who has referred you before\".",
-        "why_not_proven": "Members were not randomly assigned to suggestions, so different kinds of members may have seen each one. That means we can't tell whether the suggestion itself made the difference or the people who saw it did.",
         "test_in_plain_english": "The test would randomly split new free bookkeeping members in half, showing one group \"Reconnect with someone who has referred you before\" first and the other \"Send a new-year greeting to 10 contacts\" first. It needs 2,900 members per group. The main thing it measures is how many are still paying at 90 days, per member shown."
       },
       "error": null

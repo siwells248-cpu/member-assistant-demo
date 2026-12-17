@@ -1,6 +1,6 @@
 # Secrets: the API key and model name live here
 .env
-.streamlit/secrets.toml
+**/.streamlit/secrets.toml
 
 # Private planning notes. Names real people and a real company, so keep it out of the repo.
 build-brief.md

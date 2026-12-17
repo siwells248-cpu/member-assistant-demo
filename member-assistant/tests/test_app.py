@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import pytest
+import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 import assistant
@@ -98,3 +99,28 @@ def test_session_call_limit_shows_a_saved_example(app, calls):
     click(app, "Suggest my next step")
     assert "Saved example" in text_on(app)
     assert calls == []
+
+
+def test_daily_limit_counts_calls_from_every_session(calls, monkeypatch):
+    st.cache_resource.clear()
+    monkeypatch.setattr(assistant, "MAX_CALLS_PER_DAY", 1)
+    sources = []
+    for _ in range(2):  # two visitors, or one person refreshing
+        page = AppTest.from_file(APP, default_timeout=60).run()
+        page.radio[0].set_value("G1").run()
+        click(page, "Suggest my next step")
+        sources.append("saved" if "Saved example" in text_on(page) else "live")
+    assert sources == ["live", "saved"]
+    st.cache_resource.clear()
+
+
+def test_ai_text_cannot_add_links_images_or_html(calls, monkeypatch):
+    hostile = "[click](https://bad.example) ![x](https://bad.example/x.png) <b>hi</b> :red[no]"
+    answer = {**assistant.load_saved_example("G1"), "reason": hostile}
+    monkeypatch.setattr(assistant, "ask_claude", lambda data: answer)
+    page = AppTest.from_file(APP, default_timeout=60).run()
+    page.radio[0].set_value("G1").run()
+    click(page, "Suggest my next step")
+    shown = next(m.value for m in page.markdown if "Why this person" in m.value)
+    for raw in ["[click]", "](", "![", "<b>", ":red["]:
+        assert raw not in shown

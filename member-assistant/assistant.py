@@ -32,6 +32,8 @@ MAX_ATTEMPTS = 2
 MAX_DRAFT_WORDS = 79  # the brief says under 80
 MAX_OUTPUT_TOKENS = 4000  # caps the cost of any one call
 TIMEOUT_SECONDS = 45
+MAX_CALLS_PER_SESSION = 12
+MAX_CALLS_PER_DAY = 200  # across everyone using the app, since a refresh resets a session
 SAVED_EXAMPLES_PATH = rules.DATA_DIR / "saved_recommendations.json"
 SAVED_EXPLANATIONS_PATH = rules.DATA_DIR / "saved_explanations.json"
 

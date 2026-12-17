@@ -19,7 +19,6 @@ NOTICE = (
     "Concept demo. The people, businesses and usage data are fictional. "
     "The AI responses are live."
 )
-MAX_AI_CALLS_PER_SESSION = 12
 
 FACT_LABELS = {
     "name": "Name",
@@ -53,12 +52,24 @@ def start_session():
         st.session_state.setdefault(key, value)
 
 
+@st.cache_resource
+def shared_call_count():
+    """One counter shared by every visitor. It starts over if the app restarts."""
+    return {"day": None, "calls": 0}
+
+
 def with_call_limit(ask):
-    """Count each AI call, and refuse once this session reaches its limit."""
+    """Count each AI call, and refuse once the session or daily limit is reached."""
     def limited(request_data):
-        if st.session_state.ai_calls >= MAX_AI_CALLS_PER_SESSION:
+        shared = shared_call_count()
+        if shared["day"] != date.today():
+            shared.update(day=date.today(), calls=0)
+        if st.session_state.ai_calls >= assistant.MAX_CALLS_PER_SESSION:
             raise assistant.AnswerRejected("This session reached its AI call limit")
+        if shared["calls"] >= assistant.MAX_CALLS_PER_DAY:
+            raise assistant.AnswerRejected("The app reached its daily AI call limit")
         st.session_state.ai_calls += 1
+        shared["calls"] += 1
         return ask(request_data)
     return limited
 
@@ -77,7 +88,7 @@ def show_member_tab(member_data):
 
     labels = {g["goal_id"]: g["label"] for g in member_data["goals"]}
     goal_id = st.radio(
-        "What do you want to work on?", list(labels), format_func=labels.get, index=None,
+        "What do you want to work on?", list(labels), format_func=lambda goal: plain(labels[goal]), index=None,
     )
     if goal_id is None:
         return
