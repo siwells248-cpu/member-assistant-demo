@@ -7,17 +7,24 @@ Part 2  Decide who Marisol can contact
 Part 3  Decide what the member sees next, including the upgrade offer
 Part 4  Calculate and rank the suggestion results
 Part 5  Choose a suggestion for a type of business
+Part 6  Team view: compare the suggestions and propose a test
 """
 
 import csv
 import json
 from datetime import date
+from math import sqrt
 from pathlib import Path
+from statistics import NormalDist
 
 DATA_DIR = Path(__file__).parent / "data"
 
 MIN_DAYS_SINCE_CONTACT = 30
 MIN_MEMBERS_SHOWN = 500
+
+# Settings for the proposed test.
+CONFIDENCE = 0.95
+POWER = 0.80
 
 NO_MATCH_MESSAGE = "No good match for this goal right now."
 NOT_ENOUGH_DATA = "Not enough data yet"
@@ -145,4 +152,66 @@ def choose_suggestion(results, business_type):
         "is_general": True,
         "basis": f"This is a general suggestion. We don't have enough results for "
                  f"{business_type} businesses yet.",
+    }
+
+
+# --- Part 6: team view -------------------------------------------------------
+
+def members_per_group(current_rate, hoped_for_rate):
+    """Return how many members each group needs, rounded to the nearest 100.
+
+    This is the standard formula for comparing two rates. A smaller gap between the
+    rates, or rarer results, means more members are needed to tell luck from a real
+    difference.
+    """
+    confidence_z = NormalDist().inv_cdf(1 - (1 - CONFIDENCE) / 2)
+    power_z = NormalDist().inv_cdf(POWER)
+    average = (current_rate + hoped_for_rate) / 2
+    spread_if_same = sqrt(2 * average * (1 - average))
+    spread_if_different = sqrt(
+        current_rate * (1 - current_rate) + hoped_for_rate * (1 - hoped_for_rate)
+    )
+    gap = hoped_for_rate - current_rate
+    exact = ((confidence_z * spread_if_same + power_z * spread_if_different) / gap) ** 2
+    return round(exact / 100) * 100
+
+
+def propose_test(recommended, most_used, business_type):
+    """Describe the test that would show whether the recommended suggestion is better."""
+    current_rate = most_used["paying_90d"] / most_used["shown"]
+    hoped_for_rate = recommended["paying_90d"] / recommended["shown"]
+    return {
+        "question": (
+            f"Does showing \"{recommended['suggestion']}\" first produce more lasting "
+            f"members than showing \"{most_used['suggestion']}\" first?"
+        ),
+        "setup": f"Randomly split new free {business_type} members in half.",
+        "main_measure": "Still paying at 90 days, per member shown.",
+        "early_signals": "Replies, and upgrades within 14 days.",
+        "watch_for": "Fewer members using any suggestion at all.",
+        "members_per_group": members_per_group(current_rate, hoped_for_rate),
+        "current_rate_pct": round(100 * current_rate, 3),
+        "hoped_for_rate_pct": round(100 * hoped_for_rate, 3),
+        "confidence_pct": round(100 * CONFIDENCE),
+        "power_pct": round(100 * POWER),
+        "keep_learning": (
+            "Outside the test, show 10% of members a random eligible suggestion, so "
+            "popular ones don't crowd out the rest."
+        ),
+    }
+
+
+def analyze_team_results(results, business_type):
+    """Return everything the team view shows. "test" is None if there's nothing to test."""
+    ranked, not_enough_data = rank_suggestions(results, business_type)
+    recommended = ranked[0] if ranked else None
+    most_used = max(ranked, key=lambda r: r["used_pct"]) if ranked else None
+    needs_test = bool(ranked) and recommended is not most_used
+    return {
+        "business_type": business_type,
+        "ranked": ranked,
+        "not_enough_data": not_enough_data,
+        "recommended": recommended,
+        "most_used": most_used,
+        "test": propose_test(recommended, most_used, business_type) if needs_test else None,
     }

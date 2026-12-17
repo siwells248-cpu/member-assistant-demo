@@ -1,4 +1,4 @@
-"""The Claude call for the member view, and the checks on what comes back.
+"""The Claude calls for both views, and the checks on what comes back.
 
 Concept demo: the people, businesses and usage data are fictional.
 
@@ -7,11 +7,13 @@ Part 2  Choose what Claude sees
 Part 3  Call Claude
 Part 4  Check the answer
 Part 5  Put it together: live answer, saved example or no match
+Part 6  Team view: explain the results and the proposed test
 """
 
 import json
 import logging
 import os
+import re
 from datetime import date
 from pathlib import Path
 
@@ -31,6 +33,7 @@ MAX_DRAFT_WORDS = 79  # the brief says under 80
 MAX_OUTPUT_TOKENS = 4000  # caps the cost of any one call
 TIMEOUT_SECONDS = 45
 SAVED_EXAMPLES_PATH = rules.DATA_DIR / "saved_recommendations.json"
+SAVED_EXPLANATIONS_PATH = rules.DATA_DIR / "saved_explanations.json"
 
 log = logging.getLogger(__name__)
 
@@ -114,17 +117,19 @@ def build_request_data(member_data, goal_id, eligible_contacts):
 
 # --- Part 3: call Claude -----------------------------------------------------
 
-def ask_claude(request_data):
+def ask_claude(request_data, system=SYSTEM_PROMPT, schema=ANSWER_SCHEMA):
     """Make one live call and return Claude's answer as a dictionary."""
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        raise AnswerRejected("No API key is set")
     client = anthropic.Anthropic(timeout=TIMEOUT_SECONDS, max_retries=1)
     response = client.messages.create(
         model=os.environ.get("ANTHROPIC_MODEL") or DEFAULT_MODEL,
         max_tokens=MAX_OUTPUT_TOKENS,
-        system=SYSTEM_PROMPT,
+        system=system,
         messages=[{"role": "user", "content": json.dumps(request_data, indent=2)}],
         output_config={
             "effort": "medium",
-            "format": {"type": "json_schema", "schema": ANSWER_SCHEMA},
+            "format": {"type": "json_schema", "schema": schema},
         },
     )
     if response.stop_reason != "end_turn":  # cut off or declined
@@ -158,13 +163,45 @@ def check_answer(answer, eligible_contacts):
 
 # --- Part 5: put it together -------------------------------------------------
 
-def load_saved_example(goal_id, path=SAVED_EXAMPLES_PATH):
-    """Return the saved example for a goal, or None if there isn't one."""
+def load_saved_example(key, path=SAVED_EXAMPLES_PATH):
+    """Return the saved example for a goal or business type, or None."""
     try:
         with open(path, encoding="utf-8") as file:
-            return json.load(file).get(goal_id)
+            return json.load(file).get(key)
     except FileNotFoundError:
         return None
+
+
+def get_checked_answer(ask, request_data, check, saved):
+    """Try Claude twice, then use the saved example. Both views share this.
+
+    "check" raises AnswerRejected if an answer can't be shown. The saved example has
+    to pass it too, in case the data changed after it was saved.
+    """
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            answer = ask(request_data)
+            check(answer)
+            return {"source": "live", "answer": answer, "message": None}
+        except AnswerRejected as error:
+            log.warning("Attempt %s rejected: %s", attempt, error)
+        except anthropic.AnthropicError as error:
+            # Log only the kind of error, so no request details reach the logs.
+            log.warning("Attempt %s failed: %s", attempt, type(error).__name__)
+
+    try:
+        check(saved)
+    except AnswerRejected:
+        return {
+            "source": "unavailable",
+            "answer": None,
+            "message": "The assistant isn't available right now. Please try again.",
+        }
+    return {
+        "source": "saved",
+        "answer": saved,
+        "message": "Saved example. The live AI response wasn't available.",
+    }
 
 
 def recommend(member_data, goal_id, ask=ask_claude):
@@ -178,27 +215,123 @@ def recommend(member_data, goal_id, ask=ask_claude):
         return {"source": "no_match", "answer": None, "message": step["message"]}
 
     eligible = step["eligible_contacts"]
-    request_data = build_request_data(member_data, goal_id, eligible)
-    for attempt in range(1, MAX_ATTEMPTS + 1):
-        try:
-            answer = ask(request_data)
-            check_answer(answer, eligible)
-            return {"source": "live", "answer": answer, "message": None}
-        except AnswerRejected as error:
-            log.warning("Attempt %s rejected: %s", attempt, error)
-        except anthropic.AnthropicError as error:
-            # Log only the kind of error, so no request details reach the logs.
-            log.warning("Attempt %s failed: %s", attempt, type(error).__name__)
+    return get_checked_answer(
+        ask=ask,
+        request_data=build_request_data(member_data, goal_id, eligible),
+        check=lambda answer: check_answer(answer, eligible),
+        saved=load_saved_example(goal_id),
+    )
 
-    saved = load_saved_example(goal_id)
-    if saved:
-        return {
-            "source": "saved",
-            "answer": saved,
-            "message": "Saved example. The live AI response wasn't available.",
-        }
+
+# --- Part 6: team view -------------------------------------------------------
+
+TEAM_SYSTEM_PROMPT = """\
+You explain suggestion results to a product team in plain English.
+
+The user message contains JSON with finished results: the suggestions, which one the \
+code recommends, which one is used most, and a proposed test. The code has already done \
+all the math and made the choice. Your job is only to explain it.
+
+Numbers:
+- Copy numbers exactly as they appear in the JSON, as digits. Do not calculate, \
+combine, compare as multiples, or round anything.
+
+What the results can and can't show:
+- Members were not randomly assigned to suggestions, so different kinds of people may \
+have seen each one. Never say or imply the recommended suggestion is proven better or \
+caused members to stay.
+- Do not guess at reasons for the results. The data doesn't include any.
+
+Fields, each one to three short sentences with no jargon:
+- why_most_used_misleads: what makes the most-used suggestion look best, then what \
+percent of its upgraders were still paying at 90 days, next to the same percent for the \
+recommended one.
+- why_not_proven: why these results can't settle it.
+- test_in_plain_english: what the test would do, how many members it needs, and the \
+main thing it measures.
+
+Refer to suggestions by name, not by ID, and put each name in double quotes.
+"""
+
+EXPLANATION_FIELDS = ["why_most_used_misleads", "why_not_proven", "test_in_plain_english"]
+
+EXPLANATION_SCHEMA = {
+    "type": "object",
+    "properties": {field: {"type": "string"} for field in EXPLANATION_FIELDS},
+    "required": EXPLANATION_FIELDS,
+    "additionalProperties": False,
+}
+
+
+def tidy(number):
+    """Format a number for reading: 2900 becomes "2,900" and 38.0 becomes "38"."""
+    return f"{round(number, 1):,}".removesuffix(".0")
+
+
+def build_team_request_data(analysis):
+    """Send finished, formatted numbers. Small samples go without their results."""
+    test = analysis["test"]
     return {
-        "source": "unavailable",
-        "answer": None,
-        "message": "The assistant isn't available right now. Please try again.",
+        "business_type": analysis["business_type"],
+        "recommended": analysis["recommended"]["suggestion"],
+        "most_used": analysis["most_used"]["suggestion"],
+        "suggestions": [
+            {
+                "suggestion": row["suggestion"],
+                "members_shown": tidy(row["shown"]),
+                "used": f"{tidy(row['used_pct'])}%",
+                "upgraded_within_14_days": row["upgraded_14d"],
+                "still_paying_at_90_days": row["paying_90d"],
+                "upgraders_still_paying_at_90_days": f"{tidy(row['kept_paying_pct'])}%",
+                "still_paying_per_1,000_shown": tidy(row["paying_per_1000"]),
+            }
+            for row in analysis["ranked"]
+        ],
+        "not_enough_data": [
+            {"suggestion": row["suggestion"], "members_shown": row["shown"]}
+            for row in analysis["not_enough_data"]
+        ],
+        "minimum_members_shown": rules.MIN_MEMBERS_SHOWN,
+        "proposed_test": {**test, "members_per_group": tidy(test["members_per_group"])},
     }
+
+
+def find_numbers(text):
+    """Return every number in the text. "S2" doesn't count, and 2,900 equals 2900."""
+    found = re.findall(r"(?<![A-Za-z\d.])\d[\d,]*(?:\.\d+)?", text)
+    return {float(number.replace(",", "")) for number in found}
+
+
+def check_explanation(answer, request_data):
+    """Raise AnswerRejected if a field is missing or a number didn't come from Python."""
+    if not isinstance(answer, dict):
+        raise AnswerRejected("The answer was not a JSON object")
+    for field in EXPLANATION_FIELDS:
+        if not isinstance(answer.get(field), str) or not answer[field].strip():
+            raise AnswerRejected(f"Missing or empty: {field}")
+    used = find_numbers(" ".join(answer[field] for field in EXPLANATION_FIELDS))
+    unknown = used - find_numbers(json.dumps(request_data))
+    if unknown:
+        raise AnswerRejected(f"Numbers that aren't in the results: {sorted(unknown)}")
+
+
+def ask_claude_to_explain(request_data):
+    """Make one live call for the team view."""
+    return ask_claude(request_data, system=TEAM_SYSTEM_PROMPT, schema=EXPLANATION_SCHEMA)
+
+
+def explain_team_results(analysis, ask=ask_claude_to_explain):
+    """Return Claude's explanation, or a plain message if there's no test to explain."""
+    if analysis["test"] is None:
+        return {
+            "source": "nothing_to_explain",
+            "answer": None,
+            "message": "There isn't a test to propose from these results.",
+        }
+    request_data = build_team_request_data(analysis)
+    return get_checked_answer(
+        ask=ask,
+        request_data=request_data,
+        check=lambda answer: check_explanation(answer, request_data),
+        saved=load_saved_example(analysis["business_type"], SAVED_EXPLANATIONS_PATH),
+    )

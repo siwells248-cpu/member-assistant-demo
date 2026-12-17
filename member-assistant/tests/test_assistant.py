@@ -76,6 +76,11 @@ def test_two_failures_show_a_labeled_saved_example(member_data, failure):
     assert "Saved example" in result["message"]
 
 
+def test_missing_key_shows_a_saved_example_instead_of_crashing(member_data, monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    assert assistant.recommend(member_data, "G1")["source"] == "saved"
+
+
 def test_saved_example_passes_the_same_checks(member_data):
     saved = assistant.load_saved_example("G1")
     assistant.check_answer(saved, rules.get_eligible_contacts(member_data, "G1"))
@@ -87,3 +92,51 @@ def test_claude_never_sees_contacts_who_are_not_eligible(member_data):
     assert "Priya" in sent
     for name in ["Marcus", "Dana", "Tessa", "Joel"]:
         assert name not in sent
+
+
+# --- Team view ---------------------------------------------------------------
+
+GOOD_EXPLANATION = {
+    "why_most_used_misleads": "It had 96 upgrades, but only 25% were still paying.",
+    "why_not_proven": "Members weren't randomly assigned.",
+    "test_in_plain_english": "Split new members in half, with 2,900 in each group.",
+}
+
+
+@pytest.fixture
+def analysis():
+    return rules.analyze_team_results(rules.load_suggestion_results(), "bookkeeping")
+
+
+def test_case_08_explanation_with_real_numbers_is_shown(analysis):
+    claude = StandInClaude(GOOD_EXPLANATION)
+    result = assistant.explain_team_results(analysis, ask=claude)
+    assert (result["source"], claude.calls) == ("live", 1)
+
+
+def test_case_08_made_up_number_is_rejected(analysis):
+    made_up = {**GOOD_EXPLANATION, "why_not_proven": "It is 87.5% better."}
+    claude = StandInClaude(made_up, GOOD_EXPLANATION)
+    result = assistant.explain_team_results(analysis, ask=claude)
+    assert (result["source"], claude.calls) == ("live", 2)
+
+
+def test_two_failed_explanations_show_a_labeled_saved_example(analysis):
+    failure = anthropic.AnthropicError("no connection")
+    claude = StandInClaude(failure, failure)
+    result = assistant.explain_team_results(analysis, ask=claude)
+    assert result["source"] == "saved"
+    assert "Saved example" in result["message"]
+
+
+def test_case_09_claude_never_sees_small_sample_results(analysis):
+    sent = assistant.build_team_request_data(analysis)
+    assert sent["not_enough_data"] == [
+        {"suggestion": "Offer a referral swap to a related business", "members_shown": 45}]
+
+
+def test_case_10_no_results_means_no_claude_call():
+    analysis = rules.analyze_team_results(rules.load_suggestion_results(), "dog grooming")
+    claude = StandInClaude(GOOD_EXPLANATION)
+    result = assistant.explain_team_results(analysis, ask=claude)
+    assert (result["source"], claude.calls) == ("nothing_to_explain", 0)

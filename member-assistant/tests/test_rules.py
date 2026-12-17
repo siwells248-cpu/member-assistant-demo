@@ -1,4 +1,4 @@
-"""Rule tests from the build brief: cases 2, 3, 4, 9 and 10. No AI calls."""
+"""Rule tests from the build brief: cases 2, 3, 4, 8, 9 and 10. No AI calls."""
 
 import copy
 
@@ -112,3 +112,29 @@ def test_case_10_dog_grooming_gets_a_general_suggestion(results):
     )
     # The contrast: bookkeeping does have results to point to.
     assert rules.choose_suggestion(results, "bookkeeping")["suggestion_id"] == "S2"
+
+
+def test_case_08_team_view_recommends_s2_not_the_most_used(results):
+    analysis = rules.analyze_team_results(results, "bookkeeping")
+    assert analysis["recommended"]["suggestion_id"] == "S2"
+    assert analysis["most_used"]["suggestion_id"] == "S1"
+    # S1 also wins on upgrades, which is what makes it a trap.
+    assert max(analysis["ranked"], key=lambda r: r["upgraded_14d"])["suggestion_id"] == "S1"
+
+
+def test_case_08_proposed_test_matches_the_brief(results):
+    test = rules.analyze_team_results(results, "bookkeeping")["test"]
+    assert test["members_per_group"] == 2900
+    assert (test["current_rate_pct"], test["hoped_for_rate_pct"]) == (1.0, 1.875)
+    assert (test["confidence_pct"], test["power_pct"]) == (95, 80)
+
+
+def test_sample_size_matches_a_textbook_example():
+    # 10% against 15%, 95% confidence, 80% power: 686 per group, so 700 rounded.
+    assert rules.members_per_group(0.10, 0.15) == 700
+
+
+def test_no_results_means_no_recommendation_and_no_test(results):
+    analysis = rules.analyze_team_results(results, "dog grooming")
+    assert analysis["recommended"] is None
+    assert analysis["test"] is None
